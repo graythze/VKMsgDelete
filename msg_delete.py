@@ -73,10 +73,6 @@ def delete_peer_history(peer_id: int, vk_token: str):
         if any(message_id is None for message_id in message_ids):
             raise RuntimeError(f"VK returned a message without an ID for peer {peer_id}")
 
-        if message_ids == previous_message_ids:
-            raise RuntimeError(
-                f"No messages were removed from peer {peer_id}; stopping to avoid an endless loop"
-            )
         previous_message_ids = message_ids
 
         for i in range(0, len(message_ids), bulk_message_size):
